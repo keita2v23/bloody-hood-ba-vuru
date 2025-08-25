@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bloody Hood Başvuru</title>
+<style>
+  /* GENEL STİL */
+  @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body, html {
+    margin: 0; padding: 0;
+    height: 100%;
+    font-family: 'Share Tech Mono', monospace;
+    background: #0b0b0b;
+    color: #e0e0e0;
+    overflow-x: hidden;
+    font-weight: 600;
+  }
+
+  a {
+    color: #e63946;
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+
+  /* GIF ARKA PLAN */
+  #gif-bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: url('https://cdn.discordapp.com/attachments/1155743528215920710/1185397506402697256/bloody123.gif?ex=68ad11f5&is=68abc075&hm=c3515bc5895a7589e4dd9eee0e58c629190a85e8f37840d17c8d8adf3a864c81') center center/cover no-repeat;
+    opacity: 0.3;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* GENEL KONTEYNER */
+  .container {
+    max-width: 900px;
+    margin: 20px auto;
+    background: #121212cc;
+    padding: 30px 40px;
+    border-radius: 10px;
+    box-shadow: 0 0 30px #8b0000aa;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* GİRİŞ EKRANI */
+  #login-screen {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: #0b0b0b;
+    color: #e63946;
+    text-shadow: 0 0 20px #e63946;
+    font-size: 5rem;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+  }
+  #login-screen button {
+    margin-top: 40px;
+    background: #e63946;
+    border: none;
+    padding: 15px 40px;
+    border-radius: 50px;
+    color: #111;
+    font-weight: bold;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  #login-screen button:hover {
+    background: #a32b32;
+  }
+
+  /* FORM */
+  h1, h2 {
+    text-align: center;
+    color: #e63946;
+    text-shadow: 0 0 10px #8b0000;
+  }
+  label {
+    display: block;
+    margin-top: 20px;
+    font-weight: 600;
+    color: #f1f1f1;
+  }
+  input[type="text"],
+  input[type="date"],
+  input[type="password"],
+  textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+    border-radius: 6px;
+    border: 1px solid #8b0000;
+    background: #1a1a1a;
+    color: #e0e0e0;
+    font-size: 15px;
+    resize: vertical;
+    transition: border-color 0.3s;
+  }
+  input[type="text"]:focus,
+  input[type="date"]:focus,
+  input[type="password"]:focus,
+  textarea:focus {
+    border-color: #e63946;
+    outline: none;
+  }
+  textarea {
+    min-height: 80px;
+  }
+
+  button {
+    margin-top: 30px;
+    width: 100%;
+    padding: 14px;
+    font-size: 18px;
+    border: none;
+    background-color: #e63946;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    transition: background-color 0.3s ease;
+  }
+  button:hover {
+    background-color: #a32b32;
+  }
+
+  /* ADMIN PANEL */
+  #admin-panel {
+    max-width: 1100px;
+    margin: 20px auto;
+    background: #121212cc;
+    padding: 20px 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 30px #8b0000aa;
+    color: #eee;
+    position: relative;
+    z-index: 1;
+  }
+
+  #admin-panel h2 {
+    color: #e63946;
+    text-align: center;
+    margin-bottom: 15px;
+  }
+
+  #admin-logout-btn {
+    background: #a32b32;
+    border: none;
+    color: white;
+    padding: 8px 14px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    position: absolute;
+    top: 15px;
+    right: 30px;
+  }
+  #admin-logout-btn:hover {
+    background: #e63946;
+  }
+
+  /* Tablo düzeni ve scroll */
+#admin-panel table {
+  width: 100%;
+  overflow-x: auto;
+  display: block;
+  font-weight: 600;
+  border-collapse: collapse;
+  table-layout: fixed; /* Eşit kolon genişliği için */
+}
+
+#admin-panel th, #admin-panel td {
+  padding: 16px 18px;
+  border: 1px solid #8b0000;
+  text-align: left;
+  vertical-align: top;
+  word-break: break-word;
+  white-space: pre-wrap;
+  font-size: 14px;
+  min-width: 150px;
+  max-width: 300px;
+}
+
+@media screen and (min-width: 1200px) {
+  #admin-panel th, #admin-panel td {
+    min-width: 200px;
+    max-width: 350px;
+    font-size: 15px;
+  }
+}
+
+
+
+th, td {
+  padding: 14px 16px;
+  border: 1px solid #8b0000;
+  text-align: left;
+  vertical-align: top;
+  word-break: break-word;
+  white-space: pre-wrap;
+  min-width: 200px;
+  max-width: 400px;
+}
+
+@media screen and (max-width: 1024px) {
+  th, td {
+    min-width: 180px;
+    max-width: 300px;
+  }
+}
+
+@media screen and (max-width: 1024px) {
+  th, td {
+    min-width: 180px;
+    max-width: 300px;
+  }
+}
+
+
+  table {
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-size: 14px;
+  }
+th, td {
+  padding: 10px 12px;
+  border: 1px solid #8b0000;
+  text-align: left;
+  vertical-align: top;
+  word-break: break-word;
+  white-space: normal;
+  max-width: 300px;
+}
+
+  th {
+    background: #8b0000;
+    color: #fff;
+  }
+  tr:nth-child(even) {
+    background: #1f1f1f;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #121212;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: #8b0000;
+    border-radius: 10px;
+    border: 2px solid #121212;
+  }
+
+  /* HATA MESAJI */
+  #login-error, #admin-login-error {
+    color: #e63946;
+    margin-top: 15px;
+    font-weight: 700;
+  }
+
+  /* SAYFALAMA BUTONLARI */
+  #pagination {
+    margin: 15px 0;
+    text-align: center;
+  }
+  #pagination button {
+    margin: 0 5px;
+    background: #8b0000;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.3s;
+  }
+  #pagination button:hover {
+    background: #e63946;
+  }
+  #pagination button.active {
+    background: #e63946;
+    cursor: default;
+  }
+
+  /* FORM SAYFA DÜZENİ */
+  .form-page {
+    display: none;
+  }
+  .form-page.active {
+    display: block;
+  }
+  .page-buttons {
+    margin-top: 25px;
+    text-align: center;
+  }
+  .page-buttons button {
+    margin: 0 6px;
+    padding: 10px 18px;
+    background: #8b0000;
+    border: none;
+    color: white;
+    font-weight: 600;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  .page-buttons button:hover:not(:disabled) {
+    background: #e63946;
+  }
+  .page-buttons button:disabled {
+    background: #4a0000;
+    cursor: default;
+  }
+</style>
+</head>
+<body>
+
+<div id="gif-bg"></div>
+
+<!-- Giriş Ekranı -->
+<div id="login-screen">
+  <div>Bloody Hood</div>
+  <div class="button-group">
+    <button id="login-btn">Başvuru Giriş</button>
+    <button id="admin-btn">Admin Panel Girişi</button>
+  </div>
+  <div id="login-error"></div>
+</div>
+
+<!-- Başvuru Formu -->
+<div class="container" id="form-container" style="display:none;">
+  <h1>Bloody Hood Başvuru Formu</h1>
+
+  <form id="application-form">
+
+    <div class="form-page active">
+      <label for="isim">Adınız ve Soyadınız:</label>
+      <input type="text" id="isim" name="isim" required />
+  
+      <label for="dogum_tarihi">Doğum Tarihiniz:</label>
+      <input type="date" id="dogum_tarihi" name="dogum_tarihi" required />
+  
+      <label for="discord_id">Discord ID'niz:</label>
+      <input type="text" id="discord_id" name="discord_id" required />
+    </div>
+
+    <div class="form-page">
+      <label for="hobiler">Hobileriniz Nelerdir?</label>
+      <textarea id="hobiler" name="hobiler" required></textarea>
+  
+      <label for="dil_bilgisi">Hangi Dilleri Konuşuyorsunuz?</label>
+      <textarea id="dil_bilgisi" name="dil_bilgisi" required></textarea>
+    </div>
+
+    <div class="form-page">
+      <label for="kitap_film">En Sevdiğiniz Kitap veya Film?</label>
+      <textarea id="kitap_film" name="kitap_film" required></textarea>
+  
+      <label for="muzik">Favori Müzik Türünüz?</label>
+      <textarea id="muzik" name="muzik" required></textarea>
+    </div>
+
+    <div class="form-page">
+      <label for="bilgilendirme">Bloody Hood Hakkında Ne Biliyorsunuz?</label>
+      <textarea id="bilgilendirme" name="bilgilendirme" required></textarea>
+  
+      <label for="los_angeles_temasi">Los Angeles Teması Hakkında Ne Düşünüyorsunuz?</label>
+      <textarea id="los_angeles_temasi" name="los_angeles_temasi" required></textarea>
+    </div>
+
+    <div class="form-page">
+      <label for="roleplay_nedir">Roleplay Nedir Sizce?</label>
+      <textarea id="roleplay_nedir" name="roleplay_nedir" required></textarea>
+  
+      <label for="karakter_hikayesi">Karakter Hikayeniz Nedir?</label>
+      <textarea id="karakter_hikayesi" name="karakter_hikayesi" required></textarea>
+    </div>
+
+    <div class="form-page">
+      <label for="karakter_farkliligi">Karakterinizin Diğerlerinden Farkı Nedir?</label>
+      <textarea id="karakter_farkliligi" name="karakter_farkliligi" required></textarea>
+  
+      <label for="yetenekler">Yetenekleriniz Nelerdir?</label>
+      <textarea id="yetenekler" name="yetenekler" required></textarea>
+    </div>
+
+    <div class="form-page">
+      <label for="para_harcama">Para Harcama Alışkanlıklarınız?</label>
+      <textarea id="para_harcama" name="para_harcama" required></textarea>
+  
+      <label for="farkli_sunucu">Farklı Bir Sunucuda Rol Aldınız mı?</label>
+      <textarea id="farkli_sunucu" name="farkli_sunucu" required></textarea>
+    </div>
+
+    <div class="form-page">
+      <label for="form_gorusu">Form Hakkındaki Görüşleriniz?</label>
+      <textarea id="form_gorusu" name="form_gorusu" required></textarea>
+    </div>
+
+    <div class="page-buttons">
+      <button type="button" id="prev-btn" disabled>Önceki</button>
+      <button type="button" id="next-btn">Sonraki</button>
+      <button type="submit" id="submit-btn" style="display:none;">Gönder</button>
+    </div>
+
+  </form>
+</div>
+
+<!-- Admin Giriş Ekranı -->
+<div class="container" id="admin-login-container" style="display:none;">
+  <h2>Admin Panel Girişi</h2>
+  <label for="admin-password">Şifre:</label>
+  <input type="password" id="admin-password" />
+  <button id="admin-login-btn">Giriş</button>
+  <div id="admin-login-error"></div>
+</div>
+
+<!-- Admin Panel -->
+<div id="admin-panel" style="display:none;">
+  <h2>Admin Paneli</h2>
+  <button id="admin-logout-btn">Çıkış Yap</button>
+  <table>
+    <thead>
+      <tr id="admin-table-header"></tr>
+    </thead>
+    <tbody id="admin-table-body"></tbody>
+  </table>
+  <div id="pagination"></div>
+</div>
+
+<script>
+  const loginScreen = document.getElementById('login-screen');
+  const loginBtn = document.getElementById('login-btn');
+  const adminBtn = document.getElementById('admin-btn');
+  const loginError = document.getElementById('login-error');
+
+  const formContainer = document.getElementById('form-container');
+  const applicationForm = document.getElementById('application-form');
+  const formPages = document.querySelectorAll('.form-page');
+  const prevBtn = document.getElementById('prev-btn');
+  const nextBtn = document.getElementById('next-btn');
+  const submitBtn = document.getElementById('submit-btn');
+
+  const adminLoginContainer = document.getElementById('admin-login-container');
+  const adminPasswordInput = document.getElementById('admin-password');
+  const adminLoginBtn = document.getElementById('admin-login-btn');
+  const adminLoginError = document.getElementById('admin-login-error');
+
+  const adminPanel = document.getElementById('admin-panel');
+  const adminLogoutBtn = document.getElementById('admin-logout-btn');
+  const adminTableHeader = document.getElementById('admin-table-header');
+  const adminTableBody = document.getElementById('admin-table-body');
+  const paginationDiv = document.getElementById('pagination');
+
+  const ADMIN_PASSWORD = "BloodyHoodAdmin2323";
+
+  let currentPage = 0;
+  let adminCurrentPage = 1;
+  const rowsPerPage = 5;
+
+  // Sütun isimleri
+  const columns = [
+    "isim", "dogum_tarihi", "discord_id",
+    "hobiler", "dil_bilgisi", "kitap_film",
+    "muzik", "bilgilendirme", "los_angeles_temasi",
+    "roleplay_nedir", "karakter_hikayesi", "karakter_farkliligi",
+    "yetenekler", "para_harcama", "farkli_sunucu", "form_gorusu"
+  ];
+
+  // Giriş ekranı butonları
+  loginBtn.addEventListener('click', () => {
+    loginError.textContent = "";
+    loginScreen.style.display = "none";
+    formContainer.style.display = "block";
+    currentPage = 0;
+    showFormPage(currentPage);
+  });
+
+  adminBtn.addEventListener('click', () => {
+    loginError.textContent = "";
+    loginScreen.style.display = "none";
+    adminLoginContainer.style.display = "block";
+    adminPasswordInput.value = "";
+    adminLoginError.textContent = "";
+  });
+
+  // Form sayfa gösterimi
+  function showFormPage(page) {
+    formPages.forEach((pageDiv, index) => {
+      pageDiv.classList.toggle('active', index === page);
+    });
+    prevBtn.disabled = (page === 0);
+    nextBtn.style.display = (page === formPages.length - 1) ? "none" : "inline-block";
+    submitBtn.style.display = (page === formPages.length - 1) ? "inline-block" : "none";
+  }
+
+  prevBtn.addEventListener('click', () => {
+    if (currentPage > 0) {
+      currentPage--;
+      showFormPage(currentPage);
+    }
+  });
+
+  nextBtn.addEventListener('click', () => {
+    if (currentPage < formPages.length - 1) {
+      currentPage++;
+      showFormPage(currentPage);
+    }
+  });
+
+  // Form gönderme
+  applicationForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    // Form verilerini oku
+    const formData = {};
+    columns.forEach(key => {
+      formData[key] = applicationForm.elements[key].value.trim();
+    });
+
+    // LocalStorage'da kaydet (dizi olarak)
+    let existingData = JSON.parse(localStorage.getItem("bloodyHoodApplications") || "[]");
+    existingData.push(formData);
+    localStorage.setItem("bloodyHoodApplications", JSON.stringify(existingData));
+
+    alert("Başvurunuz başarıyla gönderildi!");
+
+    // Formu sıfırla ve anasayfaya dön
+    applicationForm.reset();
+    formContainer.style.display = "none";
+    loginScreen.style.display = "flex";
+  });
+
+  // Admin Giriş
+  adminLoginBtn.addEventListener('click', () => {
+    const enteredPassword = adminPasswordInput.value;
+    if (enteredPassword === ADMIN_PASSWORD) {
+      adminLoginContainer.style.display = "none";
+      adminPanel.style.display = "block";
+      adminLoginError.textContent = "";
+      adminCurrentPage = 1;
+      renderAdminTable();
+    } else {
+      adminLoginError.textContent = "Hatalı şifre! Tekrar deneyin.";
+    }
+  });
+
+  // Admin Çıkış
+  adminLogoutBtn.addEventListener('click', () => {
+    adminPanel.style.display = "none";
+    loginScreen.style.display = "flex";
+  });
+
+  // Admin tablosu oluşturma
+  function renderAdminTable() {
+    let data = JSON.parse(localStorage.getItem("bloodyHoodApplications") || "[]");
+
+    // Başlık oluştur
+    adminTableHeader.innerHTML = "";
+    columns.forEach(col => {
+      const th = document.createElement("th");
+      th.textContent = col.replace(/_/g, ' ').toUpperCase();
+      adminTableHeader.appendChild(th);
+    });
+
+    // Sayfalama hesaplama
+    const totalPages = Math.ceil(data.length / rowsPerPage);
+    if(adminCurrentPage > totalPages) adminCurrentPage = totalPages || 1;
+
+    // Sayfaya göre veri al
+    const startIndex = (adminCurrentPage - 1) * rowsPerPage;
+    const pagedData = data.slice(startIndex, startIndex + rowsPerPage);
+
+    // Tablonun içini temizle
+    adminTableBody.innerHTML = "";
+
+    pagedData.forEach(entry => {
+      const tr = document.createElement("tr");
+      columns.forEach(col => {
+        const td = document.createElement("td");
+        td.textContent = entry[col] || "";
+        tr.appendChild(td);
+      });
+      adminTableBody.appendChild(tr);
+    });
+
+    renderPagination(totalPages);
+  }
+
+  // Sayfalama butonları oluştur
+  function renderPagination(totalPages) {
+    paginationDiv.innerHTML = "";
+
+    // Önceki buton
+    const prevBtn = document.createElement("button");
+    prevBtn.textContent = "Önceki";
+    prevBtn.disabled = (adminCurrentPage === 1);
+    prevBtn.addEventListener("click", () => {
+      if (adminCurrentPage > 1) {
+        adminCurrentPage--;
+        renderAdminTable();
+      }
+    });
+    paginationDiv.appendChild(prevBtn);
+
+    // Sayfa numarası butonları
+    for (let i = 1; i <= totalPages; i++) {
+      const pageBtn = document.createElement("button");
+      pageBtn.textContent = i;
+      if (i === adminCurrentPage) {
+        pageBtn.classList.add("active");
+        pageBtn.disabled = true;
+      }
+      pageBtn.addEventListener("click", () => {
+        adminCurrentPage = i;
+        renderAdminTable();
+      });
+      paginationDiv.appendChild(pageBtn);
+    }
+
+    // Sonraki buton
+    const nextBtn = document.createElement("button");
+    nextBtn.textContent = "Sonraki";
+    nextBtn.disabled = (adminCurrentPage === totalPages);
+    nextBtn.addEventListener("click", () => {
+      if (adminCurrentPage < totalPages) {
+        adminCurrentPage++;
+        renderAdminTable();
+      }
+    });
+    paginationDiv.appendChild(nextBtn);
+  }
+</script>
+
+</body>
+</html>
